@@ -1,16 +1,3 @@
-"""
-MDComputers Product Search Scraper
------------------------------------
-Extracts product information (name and selling price) from MDComputers.in
-for a user-supplied search term.
-
-Usage:
-    python scraper.py
-
-Dependencies:
-    requests, beautifulsoup4 (install via: pip install -r requirements.txt)
-"""
-
 import sys
 import urllib.parse
 
@@ -18,10 +5,8 @@ import requests
 from bs4 import BeautifulSoup
 
 
-# Base URL for MDComputers product search (OpenCart route)
 BASE_SEARCH_URL = "https://mdcomputers.in/?route=product/search&search={query}"
 
-# Mimic a standard browser to avoid being blocked by the server
 REQUEST_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -30,7 +15,7 @@ REQUEST_HEADERS = {
     )
 }
 
-# HTTP request timeout in seconds
+
 REQUEST_TIMEOUT = 15
 
 
@@ -64,12 +49,11 @@ def extract_selling_price(price_element):
     If a discounted price exists (span.ins), that is returned.
     Otherwise, the full price text from the container is returned.
     """
-    # Look for the discounted / selling price first
+    
     ins_tag = price_element.select_one("span.ins span.amount")
     if ins_tag:
         return ins_tag.get_text(strip=True)
 
-    # Fallback: no discount — return the full price text
     amount_tag = price_element.select_one("span.amount")
     if amount_tag:
         return amount_tag.get_text(strip=True)
